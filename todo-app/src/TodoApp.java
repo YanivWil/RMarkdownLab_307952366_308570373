@@ -13,7 +13,7 @@ public class TodoApp {
         System.out.println("=== Simple To-Do App ===");
         while (true) {
             System.out.println();
-            System.out.println("1) List tasks  2) Add task  3) Mark done  4) Delete task  0) Exit");
+            System.out.println("1) List tasks  2) Add task  3) Mark done  4) Delete task 5) Edit task title 0) Exit");
             System.out.print("> ");
             if (!in.hasNextLine()) break;
             String choice = in.nextLine().trim();
@@ -33,6 +33,23 @@ public class TodoApp {
                 case "4" -> {
                     int n = askNumber(in, "Task number to delete: ");
                     System.out.println(store.remove(n) ? "Deleted." : "No such task.");
+                }
+                case "5" -> {
+                    int n = askNumber(in, "Task number to edit: ");
+                    String newTitle = getNewTitle(in,"Enter new title.");
+                    if (title.isEmpty()) System.out.println("Title can't be empty.");
+                    else
+                    {
+                        oldTitle = store.editTaskTitle(n, newTitle);
+                        if( oldTitle == null)
+                        {
+                            System.out.println("No such task.");
+                        }
+                        else
+                        {
+                            System.out.println("Task title was changed from:\n" + oldTitle + "\nto:\n" + newTitle);
+                        }
+                    }
                 }
                 case "0" -> { System.out.println("Bye!"); return; }
                 default -> System.out.println("Unknown option.");
@@ -55,4 +72,10 @@ public class TodoApp {
             return -1; // invalid -> store will say "No such task."
         }
     }
+
+    private static String getNewTitle(Scanner in, String prompt) {
+        System.out.print(prompt);
+        return in.nextLine().trim();
+    }
+
 }
