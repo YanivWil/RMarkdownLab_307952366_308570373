@@ -13,6 +13,7 @@ public class Task {
     public String getTitle() { return title; }
     public boolean isDone()  { return done; }
     public void markDone()   { this.done = true; }
+    public void setTitle(String title) {this.title = title);
 
     @Override
     public String toString() {
