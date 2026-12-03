@@ -64,4 +64,12 @@ public class TaskStore {
             System.out.println("Could not save " + file + ": " + e.getMessage());
         }
     }
+
+    private static String editTaskTitle(int index, String newTitle)
+    {
+        String oldTitle = tasks.get(index - 1).getTitle();
+        tasks.get(index - 1).setTitle(newTitle);
+        save();
+        return oldTitle;
+    }
 }
