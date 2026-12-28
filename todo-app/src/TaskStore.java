@@ -65,8 +65,9 @@ public class TaskStore {
         }
     }
 
-    private static String editTaskTitle(int index, String newTitle)
+    public String editTaskTitle(int index, String newTitle)
     {
+        if (index < 1 || index > tasks.size()) return null;
         String oldTitle = tasks.get(index - 1).getTitle();
         tasks.get(index - 1).setTitle(newTitle);
         save();
