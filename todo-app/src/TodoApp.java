@@ -36,11 +36,11 @@ public class TodoApp {
                 }
                 case "5" -> {
                     int n = askNumber(in, "Task number to edit: ");
-                    String newTitle = getNewTitle(in,"Enter new title.");
-                    if (title.isEmpty()) System.out.println("Title can't be empty.");
+                    String newTitle = getNewTitle(in,"Enter new title:");
+                    if (newTitle.isEmpty()) System.out.println("Title can't be empty.");
                     else
                     {
-                        oldTitle = store.editTaskTitle(n, newTitle);
+                        String oldTitle = store.editTaskTitle(n, newTitle);
                         if( oldTitle == null)
                         {
                             System.out.println("No such task.");
